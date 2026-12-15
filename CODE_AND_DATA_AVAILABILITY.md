@@ -47,6 +47,6 @@ Because the repository contains materials under two different licenses, the Zeno
 
 After the repository is public and the relevant archival record(s) are live, replace the bracketed placeholders with the verified version and DOI(s):
 
-> The Python source code and analysis workflow are available at https://github.com/maulidahalya/leaf-damage-signal-processing and are licensed under the MIT License. The ten original leaf photographs (L01–L10) and associated dataset materials are licensed under CC BY 4.0. The version used in this study is archived on Zenodo at [VERIFIED SOFTWARE DOI] and the dataset is archived at [VERIFIED DATASET DOI, if deposited separately].
+> The Python source code and analysis workflow are available at https://github.com/maulidahalya/leaf-damage-signal-processing-clean and are licensed under the MIT License. The ten original leaf photographs (L01–L10) and associated dataset materials are licensed under CC BY 4.0. The version used in this study is archived on Zenodo at [VERIFIED SOFTWARE DOI] and the dataset is archived at [VERIFIED DATASET DOI, if deposited separately].
 
 Do not insert placeholders into the submitted manuscript. Replace them only with verified persistent identifiers, or omit the archival sentence until the DOI has been issued.
