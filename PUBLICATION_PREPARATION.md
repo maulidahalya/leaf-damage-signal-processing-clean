@@ -47,7 +47,7 @@ Lesion-level tests are descriptive because lesions are nested within ten leaves.
 
 ## Verification completed on the clean repository
 
-- The latest full reproducibility audit passed on commit 501f3676677f43521db613073b22d257de5f6a18 (GitHub Actions run 49485944211). The image-analysis pipeline, diagnostics, manuscript consistency check (126/126), and notebook execution all succeeded.
+- The full reproducibility audit passed on the release commit b914713a60cf75a0dfcd45eeb53856a751a815cd (GitHub Actions run 49489318319). The image-analysis pipeline, diagnostics, manuscript consistency check (126/126), and notebook execution all succeeded.
 - The pipeline processed L01–L10; morphology and perforation diagnostics completed; manuscript tables were regenerated; the validation report passed 126/126 checks with zero mismatches; and the Jupyter notebook executed successfully.
 - The run uploaded the `leaf-damage-computed-results` artifact (11,559,004 bytes), containing computed tables, diagnostic reports, intermediate masks, and figures.
 - A preliminary automated screen covered all 52 tracked text files and the full Actions job log for common credential patterns, personal email/phone patterns, and local user-directory paths. No credential patterns were found. The only personal-path match in the Actions log was the standard temporary `/home/runner` path.
@@ -56,15 +56,15 @@ Lesion-level tests are descriptive because lesions are nested within ten leaves.
 - The crowded x-axis labels in `fig_signal_estimators.png` were corrected using scientific notation. The updated figure was regenerated and visually checked in the successful reproducibility run.
 - These automated checks do not replace a human review of image content, rights, author/co-author approval, sample provenance, or every public-facing research claim.
 
-## Remaining before Zenodo archival and manuscript DOI claim
+## Remaining archive verification
 
 1. The manifest maps L01–L10 by chronological upload order, as accepted for the current repository. L06 and L07 were cross-checked against an earlier figure. This convention is documented; it is not an independent field-log verification of every sample identity. If the original field log is available, use it for a final sample-identity check.
 2. The repository owner confirms that all relevant rights holders and co-authors have approved the author list, ORCID, revised numerical results, interpretation, title, public release, and the proposed license scopes (MIT for code and CC BY 4.0 for photographs/dataset materials).
 3. The current repository intentionally excludes `annotations/manual/` and `annotations/derived/` through `.gitignore`; confirm that no separate annotation files are intended for publication.
-4. The repository is now public. Public visibility exposes the repository contents and commit history; retain the separate original repository as a private archive if desired.
-5. Confirm that the GitHub account is connected to Zenodo and that this exact repository is enabled in Zenodo before publishing the first release. Zenodo automatically ingests new releases only after repository integration is enabled.
-6. After Zenodo ingests the release, inspect the record and add CC BY 4.0 as an additional license for the photographs and dataset materials. The `.zenodo.json` file declares MIT as the primary software license. Verify that both approved license scopes are visible. If the record cannot accurately represent both scopes, create separate software and dataset records.
-7. Create the first versioned GitHub release using tag `v0.2.0`. Wait for Zenodo to process that release, then verify the archived version, both license entries, creator metadata, and DOI.
-8. Add only the verified version DOI (and concept DOI, if supplied) to the manuscript and citation metadata.
+4. GitHub release [v0.2.0](https://github.com/maulidahalya/leaf-damage-signal-processing-clean/releases/tag/v0.2.0) was published on 2026-12-15 from commit `b914713a60cf75a0dfcd45eeb53856a751a815cd`.
+5. The repository owner supplied [10.5281/zenodo.25227704](https://doi.org/10.5281/zenodo.25227704) as the Zenodo DOI associated with release v0.2.0. Verify on the Zenodo landing page that the record title, version, creators, archived files, and DOI correspond to this exact GitHub release.
+6. Verify that the Zenodo Rights/Licenses section represents both approved scopes: MIT for software and CC BY 4.0 for photographs/dataset materials. The repository's `.zenodo.json` declares MIT as the primary software license; the CC BY 4.0 dataset scope must also be visible in the record or clearly documented at file level.
+7. Record the Zenodo concept DOI for all versions if it is displayed on the record page. Keep the version DOI above for citations to the exact v0.2.0 release.
+8. After the record metadata and license scopes are verified, use the DOI in the manuscript's Code and Data Availability statement and update any submission-system metadata.
 
 The clean repository does not contain the old repository's branches, tags, commits, or pull requests. A GitHub Support request about cached historical material would apply only to the separate original repository, not to this clean repository.

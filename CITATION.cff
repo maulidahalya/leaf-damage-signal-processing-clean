@@ -1,8 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite this repository and its archived release when one is available."
+message: "If you use this software, please cite the archived v0.2.0 release using the DOI below."
 type: software
 title: "Few-Sample Signal Processing for Quantifying Foliar Damage in Mangrove Leaves Using Fourier, Spectral and Transect Analysis"
 version: 0.2.0
+date-released: "2026-12-15"
+commit: "b914713a60cf75a0dfcd45eeb53856a751a815cd"
+doi: "10.5281/zenodo.25227704"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25227704"
+    description: "Version-specific DOI supplied for the archived v0.2.0 release."
 authors:
   - family-names: "Prasasti"
     given-names: "Maulidah Alya Utami"

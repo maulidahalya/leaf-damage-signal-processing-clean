@@ -37,16 +37,18 @@ For an interactive run, install `requirements-notebook.txt`, start JupyterLab, o
 - Software license: `LICENSE` (MIT).
 - Photograph and dataset license notice: `dataset/LICENSE-CC-BY-4.0.txt` (CC BY 4.0).
 
-## Current public-access and archiving status
+## Public release and Zenodo archive
 
-The repository is public at https://github.com/maulidahalya/leaf-damage-signal-processing-clean. The first versioned GitHub release (`v0.2.0`) has not yet been published, and no Zenodo record or DOI has yet been verified. Enable this repository in Zenodo before publishing the release so that the new release can be ingested and archived.
+The repository is public at https://github.com/maulidahalya/leaf-damage-signal-processing-clean. GitHub release [v0.2.0](https://github.com/maulidahalya/leaf-damage-signal-processing-clean/releases/tag/v0.2.0) was published on 2026-12-15 from commit `b914713a60cf75a0dfcd45eeb53856a751a815cd`.
 
-The repository contains materials under two different licenses. The software code is licensed under MIT; the original photographs and dataset-specific materials are licensed under CC BY 4.0. The `.zenodo.json` file declares MIT as the primary software license for the GitHub integration. After Zenodo ingests the release, inspect the record and add CC BY 4.0 as an additional license for the photographs and dataset materials using Zenodo's multiple-license interface. Verify that both approved license scopes are visible before citing the record. If the record cannot accurately represent both scopes, create separate software and dataset records and cite each DOI separately.
+The repository owner supplied [10.5281/zenodo.25227704](https://doi.org/10.5281/zenodo.25227704) as the Zenodo DOI associated with the v0.2.0 release. This file records that DOI as the version-specific identifier for the release. Before using it in a submitted manuscript, verify that its Zenodo landing page identifies this project, version 0.2.0, the expected creator list, and the files archived from the GitHub release. The concept DOI for all versions has not yet been recorded here; it can be added when confirmed from the Zenodo record.
 
-## Manuscript statement to use after public release
+The repository contains materials under two distinct licenses: Python source code, notebook code, and reproduction scripts under MIT; original photographs L01–L10 and dataset-specific descriptive materials under CC BY 4.0. The GitHub integration metadata declares MIT as the primary software license. Check the Zenodo record's Rights/Licenses section and confirm that CC BY 4.0 is also represented for the photographs and dataset materials. Do not assume that the repository's file-level license notices automatically change the Zenodo record-level license metadata. If both approved scopes cannot be represented accurately in one Zenodo record, deposit the dataset separately and cite its DOI separately.
 
-After the repository is public and the relevant archival record(s) are live, replace the bracketed placeholders with the verified version and DOI(s):
+## Manuscript statement
 
-> The Python source code and analysis workflow are available at https://github.com/maulidahalya/leaf-damage-signal-processing-clean and are licensed under the MIT License. The ten original leaf photographs (L01–L10) and associated dataset materials are licensed under CC BY 4.0. The version used in this study is archived on Zenodo at [VERIFIED SOFTWARE DOI] and the dataset is archived at [VERIFIED DATASET DOI, if deposited separately].
+After confirming the Zenodo record metadata and both license scopes, the following statement may be used:
 
-Do not insert placeholders into the submitted manuscript. Replace them only with verified persistent identifiers, or omit the archival sentence until the DOI has been issued.
+> The Python source code and analysis workflow are available at https://github.com/maulidahalya/leaf-damage-signal-processing-clean. Software code is licensed under the MIT License, while the ten original leaf photographs (L01–L10) and associated dataset materials are licensed under CC BY 4.0. The v0.2.0 release is archived on Zenodo at https://doi.org/10.5281/zenodo.25227704.
+
+If the Zenodo record does not contain the expected release files or does not represent the two license scopes accurately, revise the archive metadata or create a separate dataset record before using this statement in the submitted manuscript.

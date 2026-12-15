@@ -18,7 +18,7 @@
 - [x] Citation and publication-preparation metadata point to the clean repository.
 - [x] The repository visibility has been changed to public and the public status has been verified through GitHub.
 
-## Still required before Zenodo archival and DOI claim
+## Zenodo archive and DOI verification
 
 - [x] Preliminary automated screen of all 52 tracked text files and the full Actions job log found no common credential patterns or personal email/phone patterns. The only personal-path match was the standard GitHub runner path (/home/runner).
 - [x] Checked all 11 WebP images for EXIF chunks; none was present.
@@ -32,11 +32,13 @@
 - [ ] Confirm that no unreviewed manual annotations or derived annotation exports need to be published.
 - [x] Change repository visibility to public after the privacy and research-review gates were completed; public status verified through GitHub.
 - [ ] Verify public access to the repository, photographs, code, and license notices in a signed-out browser.
-- [ ] Connect GitHub to Zenodo and enable this clean repository.
-- [ ] After Zenodo ingests the release, add CC BY 4.0 as an additional license for photographs and dataset materials alongside MIT for software. Verify that both approved licenses appear on the Zenodo record; if that cannot be represented accurately, deposit the dataset separately.
-- [ ] Create a versioned GitHub release after enabling Zenodo integration.
-- [ ] Verify that Zenodo archived the exact release and minted the DOI.
-- [ ] Add only verified DOI(s) and release version(s) to the manuscript and citation metadata.
+- [x] Connected GitHub to Zenodo and enabled this repository; the Zenodo settings screenshot showed the repository under Enabled Repositories with the toggle ON.
+- [x] Published GitHub release v0.2.0 on 2026-12-15, tag commit b914713a60cf75a0dfcd45eeb53856a751a815cd; release is not marked as a pre-release.
+- [x] Repository owner supplied DOI 10.5281/zenodo.25227704 as the Zenodo DOI associated with v0.2.0.
+- [ ] Verify that the Zenodo landing page matches this exact repository release, version, creators, and archived file list.
+- [ ] Verify that the Zenodo Rights/Licenses section represents MIT for software and CC BY 4.0 for photographs/dataset materials.
+- [ ] Record the concept DOI for all versions if displayed on the Zenodo record.
+- [ ] After record metadata and license scopes are verified, add the DOI and version to the manuscript and submission metadata.
 - [ ] Re-run final public-release checks and archive the release metadata.
 
 ## Separation from the original repository
@@ -45,6 +47,6 @@ The original repository, https://github.com/maulidahalya/leaf-damage-signal-proc
 
 ## Important
 
-The clean repository is public. Do not add a guessed DOI or claim Zenodo archiving before the exact release has been processed and its record verified. A GitHub release is not itself a Zenodo DOI. Public visibility exposes the current repository history and Actions logs, not only the latest files.
+The clean repository is public and GitHub release v0.2.0 has been published. The repository owner supplied DOI 10.5281/zenodo.25227704 for the Zenodo archive. Do not treat the DOI metadata, exact archived file list, or dual-license representation as independently verified until the Zenodo landing page has been checked. A GitHub release and a Zenodo archive are distinct records.
 
-The commits created in the clean repository use GitHub's noreply address. Recheck the branch history after future updates; this does not replace the remaining human review required before public release.
+The commits created in the clean repository use GitHub's noreply address. Recheck the branch history after future updates; this does not replace the remaining sample-provenance and Zenodo metadata checks.
