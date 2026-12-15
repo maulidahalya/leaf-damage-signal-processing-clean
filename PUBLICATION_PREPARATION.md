@@ -45,12 +45,25 @@ Only the spectral-scale association is statistically supported in this ten-leaf 
 
 Lesion-level tests are descriptive because lesions are nested within ten leaves. The paper does not claim independent accuracy because no expert-validated ground truth is available.
 
+## Verification completed on the clean repository
+
+- The GitHub Actions reproducibility audit passed on the clean repository's main branch (run 49466808303; commit 55e79d3c59693bbf6ba8ed5a28e4226c462a86e6).
+- The pipeline processed L01–L10; morphology and perforation diagnostics completed; manuscript tables were regenerated; the validation report passed 126/126 checks with zero mismatches; and the Jupyter notebook executed successfully.
+- The run uploaded the `leaf-damage-computed-results` artifact (11,559,004 bytes), containing computed tables, diagnostic reports, intermediate masks, and figures.
+- A preliminary automated screen covered all 52 tracked text files and the full Actions job log for common credential patterns, personal email/phone patterns, and local user-directory paths. No credential patterns were found. The only personal-path match in the Actions log was the standard temporary `/home/runner` path.
+- All 11 WebP files were checked for an EXIF chunk; none was present. The images contain an ICC color-profile chunk.
+- These automated checks do not replace a human review of image content, rights, author/co-author approval, sample provenance, or every public-facing research claim.
+
 ## Remaining before public release
 
-1. Confirm the L01–L10 sample mapping against the original field log, if available.
-2. Obtain co-author approval for the revised numerical results, interpretation, title, and intended license scopes, where applicable.
-3. Complete a full review of reachable Git history, repository files, and GitHub Actions logs for credentials, personal/private information, and material not cleared for release.
-4. Request GitHub Support review of cached historical commits and old Pull Request #2/#3 references. Active branch history checks do not prove that GitHub's cached commit pages or PR refs have been purged.
-5. After the privacy and research-review gates are satisfied, change repository visibility to public and verify access while signed out.
-6. Enable the GitHub–Zenodo integration, review metadata and the separate software/dataset license scopes, then create a versioned GitHub release.
-7. Verify the exact Zenodo record(s) and DOI(s) before adding persistent identifiers to the manuscript and citation metadata.
+1. Confirm the L01–L10 mapping against the original field log and manuscript. The current mapping follows chronological upload order; L06 and L07 were cross-checked in an earlier figure, while the remaining identities still require confirmation if the field log is available.
+2. Obtain co-author approval for the author list, ORCID, revised numerical results, interpretation, title, and intended license scopes.
+3. Manually inspect all ten source photographs and generated figures for any unintended identifying material or content not cleared for public distribution.
+4. Confirm that no manual annotation JSON or derived annotation exports are intended for publication. The current repository intentionally excludes `annotations/manual/` and `annotations/derived/` through `.gitignore`.
+5. Keep the repository private until the privacy, provenance, and research-review items above are approved. Public visibility exposes the repository contents and commit history.
+6. Connect the GitHub account to Zenodo and enable this repository before creating the first release. Zenodo only ingests releases created after the repository integration is enabled; the repository must be public for Zenodo to access it.
+7. Review the mixed-license record carefully. Software code is MIT; photographs and dataset-specific materials are CC BY 4.0. The current `.zenodo.json` declares MIT for the software record. After Zenodo ingests the release, ensure the Zenodo record explicitly lists CC BY 4.0 as an additional license for the dataset materials. Zenodo documents support for multiple licenses on one record. If the record cannot accurately represent both scopes, create a separate dataset record instead.
+8. After the preceding items are complete, create the first versioned GitHub release using tag `v0.2.0`. Wait for Zenodo to process that release, then verify the archived version, both license entries, creator metadata, and DOI.
+9. Add only the verified version DOI (and concept DOI, if supplied) to the manuscript and citation metadata.
+
+The clean repository does not contain the old repository's branches, tags, commits, or pull requests. A GitHub Support request about cached historical material would apply only to the separate original repository, not to this clean repository.
