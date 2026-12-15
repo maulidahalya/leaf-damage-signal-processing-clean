@@ -47,6 +47,6 @@ The original repository, https://github.com/maulidahalya/leaf-damage-signal-proc
 
 ## Important
 
-The clean repository is public and GitHub release v0.2.0 has been published. The repository owner supplied DOI 10.5281/zenodo.25227704 for the Zenodo archive. Do not treat the DOI metadata, exact archived file list, or dual-license representation as independently verified until the Zenodo landing page has been checked. A GitHub release and a Zenodo archive are distinct records.
+The clean repository is public and GitHub release v0.2.0 has been published. Zenodo record 25227705 is visible as version 0.2.0, and the repository owner supplied 10.5281/zenodo.25227704 as the concept DOI for the record family. The screenshots confirm the title, creators, version, archive package, and GitHub relation. They do not show the record-level Rights field or the exact version-specific DOI. A GitHub release and a Zenodo archive are distinct records.
 
 The commits created in the clean repository use GitHub's noreply address. Recheck the branch history after future updates; this does not replace the remaining sample-provenance and Zenodo metadata checks.
