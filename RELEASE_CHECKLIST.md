@@ -5,7 +5,7 @@
 - [x] Created leaf-damage-signal-processing-clean as a new repository with an empty Git history.
 - [x] Imported the complete project snapshot from the original repository without importing its Git history, branches, tags, or pull requests.
 - [x] Verified all 63 tracked files match the source snapshot by path, blob SHA, and file mode; no files are missing, extra, or altered.
-- [x] Confirmed the two commits in the new repository use the GitHub noreply address (368304751+maulidahalya@users.noreply.github.com), not the earlier academic-domain address.
+- [x] Confirmed that commits created in the clean repository use the GitHub noreply address (368304751+maulidahalya@users.noreply.github.com), not the earlier academic-domain address.
 - [x] Ten original photographs L01–L10 and manifest.csv are present.
 - [x] Analysis scripts, Jupyter Notebook, pinned dependencies, and reproduction documentation are present.
 - [x] Current and earlier manuscript reference tables are preserved.
@@ -20,7 +20,7 @@
 
 ## Still required before public release
 
-- [ ] Complete a sensitive-data review of the current clean repository's two-commit history, tracked files, and GitHub Actions logs for credentials, personal/private information, or material not cleared for public release. The noreply email check is not a complete sensitive-data audit.
+- [ ] Complete a sensitive-data review of the current clean repository's branch history, tracked files, and GitHub Actions logs for credentials, personal/private information, or material not cleared for public release. The noreply email check is not a complete sensitive-data audit.
 - [ ] Confirm that the GitHub Actions reproducibility audit passes on the imported repository and after the documentation updates.
 - [ ] Confirm the L01–L10 sample mapping against the original field log and manuscript, if available.
 - [ ] Obtain co-author approval for the revised numerical results, interpretation, title, and intended license scopes, where applicable.
@@ -44,4 +44,4 @@ A GitHub Support request is not required to establish this clean repository. Sup
 
 The clean repository is still private. Do not add a guessed DOI or claim public availability before the repository and archive are publicly accessible. A GitHub release is not itself a Zenodo DOI. Public visibility exposes the current repository history and Actions logs, not only the latest files.
 
-The two new commits use GitHub's noreply address. This does not replace the broader sensitive-data review required before public release.
+The commits created in the clean repository use GitHub's noreply address. Recheck the branch history after future updates; this does not replace the broader sensitive-data review required before public release.
