@@ -1,6 +1,6 @@
 # Publication preparation and revised analysis
 
-Repository: https://github.com/maulidahalya/leaf-damage-signal-processing
+Repository: https://github.com/maulidahalya/leaf-damage-signal-processing-clean
 
 ## Revised manuscript basis
 
