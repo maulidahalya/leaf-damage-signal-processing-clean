@@ -70,7 +70,7 @@ The current analysis processes ten photographs. Damage percentages are image-der
 ## Publication and archival status
 
 - Repository visibility: public.
-- GitHub release: [v0.2.0]( https://github.com/maulidahalya/leaf-damage-signal-processing-clean/releases/tag/v0.2.0 ) (published 2026-12-15).
+- GitHub release: [v0.2.0](https://github.com/maulidahalya/leaf-damage-signal-processing-clean/releases/tag/v0.2.0) (published 2026-12-15).
 - Zenodo version DOI supplied for release v0.2.0: [10.5281/zenodo.25227704](https://doi.org/10.5281/zenodo.25227704).
 - The DOI above is recorded here as the version-specific identifier for v0.2.0. The Zenodo landing page still needs a final metadata and license review before the DOI is used in a submitted manuscript.
 - Software code is licensed under MIT; the original photographs L01–L10 and dataset-specific materials are licensed under CC BY 4.0. Confirm that both license scopes are represented correctly in the Zenodo record.
