@@ -20,15 +20,17 @@
 
 ## Still required before public release
 
-- [ ] Complete a sensitive-data review of the current clean repository's branch history, tracked files, and GitHub Actions logs for credentials, personal/private information, or material not cleared for public release. The noreply email check is not a complete sensitive-data audit.
-- [ ] Confirm that the GitHub Actions reproducibility audit passes on the imported repository and after the documentation updates.
+- [x] Preliminary automated screen of all 52 tracked text files and the full Actions job log found no common credential patterns or personal email/phone patterns. The only personal-path match was the standard GitHub runner path (/home/runner).
+- [x] Checked all 11 WebP images for EXIF chunks; none was present.
+- [ ] Complete the remaining human review of repository content, image content, permissions, and research provenance before public release.
+- [x] GitHub Actions reproducibility audit passed on the latest clean-repository main commit (run 49466808303): pipeline, morphology/perforation diagnostics, manuscript consistency validation (126/126 checks), and notebook execution all succeeded.
 - [ ] Confirm the L01–L10 sample mapping against the original field log and manuscript, if available.
 - [ ] Obtain co-author approval for the revised numerical results, interpretation, title, and intended license scopes, where applicable.
 - [ ] Confirm that no unreviewed manual annotations or derived annotation exports need to be published.
 - [ ] Change repository visibility to public only after the privacy and research-review gates are complete.
 - [ ] Verify public access to the repository, photographs, code, and license notices in a signed-out browser.
 - [ ] Connect GitHub to Zenodo and enable this clean repository.
-- [ ] Review Zenodo metadata carefully because the software and dataset have different licenses. If one record cannot represent both accurately, deposit the dataset separately from the software.
+- [ ] Review Zenodo metadata carefully because the software and dataset have different licenses. The software uses MIT; the photographs and dataset materials use CC BY 4.0. Ensure both licenses appear on the Zenodo record using its multiple-license feature; if that cannot be represented accurately, deposit the dataset separately.
 - [ ] Create a versioned GitHub release after enabling Zenodo integration.
 - [ ] Verify that Zenodo archived the exact release and minted the DOI.
 - [ ] Add only verified DOI(s) and release version(s) to the manuscript and citation metadata.
@@ -36,12 +38,10 @@
 
 ## Separation from the original repository
 
-The original repository, https://github.com/maulidahalya/leaf-damage-signal-processing, remains a separate private repository. Its old commits, branches, tags, and Pull Request #2/#3 references were not copied into this clean repository.
-
-A GitHub Support request is not required to establish this clean repository. Support review would only be relevant if the owner separately wants GitHub to remove cached historical material from the original repository.
+The original repository, https://github.com/maulidahalya/leaf-damage-signal-processing, remains separate. Its old commits, branches, tags, and pull requests were not copied into this clean repository. Any request to remove cached historical material from the original repository would be a separate matter and is not a prerequisite for this clean repository.
 
 ## Important
 
 The clean repository is still private. Do not add a guessed DOI or claim public availability before the repository and archive are publicly accessible. A GitHub release is not itself a Zenodo DOI. Public visibility exposes the current repository history and Actions logs, not only the latest files.
 
-The commits created in the clean repository use GitHub's noreply address. Recheck the branch history after future updates; this does not replace the broader sensitive-data review required before public release.
+The commits created in the clean repository use GitHub's noreply address. Recheck the branch history after future updates; this does not replace the remaining human review required before public release.
