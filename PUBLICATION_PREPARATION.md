@@ -56,15 +56,15 @@ Lesion-level tests are descriptive because lesions are nested within ten leaves.
 - The crowded x-axis labels in `fig_signal_estimators.png` were corrected using scientific notation. The updated figure was regenerated and visually checked in the successful reproducibility run.
 - These automated checks do not replace a human review of image content, rights, author/co-author approval, sample provenance, or every public-facing research claim.
 
-## Remaining archive verification
+## Zenodo archive status and remaining checks
 
 1. The manifest maps L01–L10 by chronological upload order, as accepted for the current repository. L06 and L07 were cross-checked against an earlier figure. This convention is documented; it is not an independent field-log verification of every sample identity. If the original field log is available, use it for a final sample-identity check.
 2. The repository owner confirms that all relevant rights holders and co-authors have approved the author list, ORCID, revised numerical results, interpretation, title, public release, and the proposed license scopes (MIT for code and CC BY 4.0 for photographs/dataset materials).
 3. The current repository intentionally excludes `annotations/manual/` and `annotations/derived/` through `.gitignore`; confirm that no separate annotation files are intended for publication.
 4. GitHub release [v0.2.0](https://github.com/maulidahalya/leaf-damage-signal-processing-clean/releases/tag/v0.2.0) was published on 2026-12-15 from commit `b914713a60cf75a0dfcd45eeb53856a751a815cd`.
-5. The repository owner supplied [10.5281/zenodo.25227704](https://doi.org/10.5281/zenodo.25227704) as the Zenodo DOI associated with release v0.2.0. Verify on the Zenodo landing page that the record title, version, creators, archived files, and DOI correspond to this exact GitHub release.
-6. Verify that the Zenodo Rights/Licenses section represents both approved scopes: MIT for software and CC BY 4.0 for photographs/dataset materials. The repository's `.zenodo.json` declares MIT as the primary software license; the CC BY 4.0 dataset scope must also be visible in the record or clearly documented at file level.
-7. Record the Zenodo concept DOI for all versions if it is displayed on the record page. Keep the version DOI above for citations to the exact v0.2.0 release.
-8. After the record metadata and license scopes are verified, use the DOI in the manuscript's Code and Data Availability statement and update any submission-system metadata.
+5. The Zenodo landing-page screenshots show record [25227705](https://zenodo.org/records/25227705), published on 2026-12-15 as version 0.2.0, with the project title, listed creators, archived ZIP package, and related GitHub repository/release.
+6. The repository owner supplied [10.5281/zenodo.25227704](https://doi.org/10.5281/zenodo.25227704) as the concept DOI for the record family. The exact version-specific DOI is not independently visible in the screenshots reviewed; use the v0.2.0 record URL above when identifying the exact version unless the Zenodo Details page confirms a separate version DOI.
+7. The repository contains distinct license notices: MIT for software and CC BY 4.0 for photographs/dataset materials. The screenshot of the Zenodo description identifies MIT as the primary software license but does not show the record-level Rights field. If desired, edit the existing Zenodo record metadata to add/confirm CC BY 4.0 for the dataset, without creating a new version solely for this metadata correction.
+8. The manuscript-ready Code and Data Availability statement is now provided in `CODE_AND_DATA_AVAILABILITY.md`. Before submission, use the Zenodo concept DOI and exact v0.2.0 record URL consistently; do not label the concept DOI as version-specific.
 
 The clean repository does not contain the old repository's branches, tags, commits, or pull requests. A GitHub Support request about cached historical material would apply only to the separate original repository, not to this clean repository.
