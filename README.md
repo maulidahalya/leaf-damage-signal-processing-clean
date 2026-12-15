@@ -70,9 +70,11 @@ The current analysis processes ten photographs. Damage percentages are image-der
 ## Publication and archival status
 
 - Repository visibility: public.
-- GitHub release: [v0.2.0](https://github.com/maulidahalya/leaf-damage-signal-processing-clean/releases/tag/v0.2.0) (published 2026-12-15).
-- Zenodo version DOI supplied for release v0.2.0: [10.5281/zenodo.25227704](https://doi.org/10.5281/zenodo.25227704).
-- The DOI above is recorded here as the version-specific identifier for v0.2.0. The Zenodo landing page still needs a final metadata and license review before the DOI is used in a submitted manuscript.
-- Software code is licensed under MIT; the original photographs L01–L10 and dataset-specific materials are licensed under CC BY 4.0. Confirm that both license scopes are represented correctly in the Zenodo record.
+- GitHub release: [v0.2.0](https://github.com/maulidahalya/leaf-damage-signal-processing-clean/releases/tag/v0.2.0), published 2026-12-15.
+- Zenodo concept DOI (all versions): [10.5281/zenodo.25227704](https://doi.org/10.5281/zenodo.25227704).
+- Zenodo version record for v0.2.0: [https://zenodo.org/records/25227705](https://zenodo.org/records/25227705).
+- The Zenodo landing-page screenshots confirm the project title, version 0.2.0, listed creators, archived ZIP package, and related GitHub repository/release.
+- The concept DOI is used as the persistent citation link for the record family; the record URL above identifies the visible v0.2.0 archive.
+- Software code is licensed under MIT; the original photographs L01–L10 and dataset-specific materials are licensed under CC BY 4.0. See `LICENSE` and `dataset/LICENSE-CC-BY-4.0.txt`. The screenshots reviewed so far do not independently confirm that both license scopes appear in the Zenodo record-level Rights metadata.
 
 See `CODE_AND_DATA_AVAILABILITY.md`, `CITATION.cff`, and `RELEASE_CHECKLIST.md` for citation and archival details.
