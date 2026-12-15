@@ -23,9 +23,10 @@
 - [x] Preliminary automated screen of all 52 tracked text files and the full Actions job log found no common credential patterns or personal email/phone patterns. The only personal-path match was the standard GitHub runner path (/home/runner).
 - [x] Checked all 11 WebP images for EXIF chunks; none was present.
 - [ ] Complete the remaining human review of repository content, image content, permissions, and research provenance before public release.
-- [x] GitHub Actions reproducibility audit passed on the latest clean-repository main commit (run 49466808303): pipeline, morphology/perforation diagnostics, manuscript consistency validation (126/126 checks), and notebook execution all succeeded.
+- [x] GitHub Actions reproducibility audit passed on the clean-repository commit 55e79d3c59693bbf6ba8ed5a28e4226c462a86e (run 49466808303): pipeline, morphology/perforation diagnostics, manuscript consistency validation (126/126 checks), and notebook execution all succeeded. Later metadata/documentation commits are undergoing a fresh run.
 - [ ] Confirm the L01–L10 sample mapping against the original field log and manuscript, if available.
-- [ ] Obtain co-author approval for the revised numerical results, interpretation, title, and intended license scopes, where applicable.
+- [ ] Obtain co-author approval for the author list, ORCID, revised numerical results, interpretation, title, and intended license scopes, where applicable.
+- [ ] Manually inspect all ten photographs and generated figures for unintended identifying content or material not cleared for public distribution.
 - [ ] Confirm that no unreviewed manual annotations or derived annotation exports need to be published.
 - [ ] Change repository visibility to public only after the privacy and research-review gates are complete.
 - [ ] Verify public access to the repository, photographs, code, and license notices in a signed-out browser.
