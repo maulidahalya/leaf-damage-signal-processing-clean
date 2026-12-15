@@ -599,7 +599,7 @@ def make_figures(results: pd.DataFrame, details_by_leaf: Dict[str, dict], lesion
     plt.close(fig)
 
     # Signal estimators against object-based references.
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     lesion_density = results["lesion_count"].to_numpy() / np.maximum(results["leaf_length_px"].to_numpy() ** 2, 1)
     axes[0].scatter(lesion_density, results["transect_peak_density_per_px"])
     for _, row in results.iterrows():
@@ -607,6 +607,7 @@ def make_figures(results: pd.DataFrame, details_by_leaf: Dict[str, dict], lesion
         axes[0].annotate(row["leaf"], (xx, row["transect_peak_density_per_px"]), fontsize=8)
     axes[0].set_xlabel("Object lesion density (count / leaf length²)")
     axes[0].set_ylabel("Transect peaks / leaf length")
+    axes[0].ticklabel_format(axis="x", style="sci", scilimits=(0, 0), useMathText=True)
     axes[1].scatter(results["median_lesion_diameter_pct_leaf_length"], results["spectral_scale_pct_leaf_length"])
     for _, row in results.iterrows():
         axes[1].annotate(row["leaf"], (row["median_lesion_diameter_pct_leaf_length"], row["spectral_scale_pct_leaf_length"]), fontsize=8)
