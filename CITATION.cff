@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the archived v0.2.0 release using the DOI below."
+message: "If you use this software, please cite the Zenodo concept DOI below and identify version 0.2.0."
 type: software
 title: "Few-Sample Signal Processing for Quantifying Foliar Damage in Mangrove Leaves Using Fourier, Spectral and Transect Analysis"
 version: 0.2.0
@@ -9,7 +9,7 @@ doi: "10.5281/zenodo.25227704"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25227704"
-    description: "Version-specific DOI supplied for the archived v0.2.0 release."
+    description: "Zenodo concept DOI for the record family; the v0.2.0 version record is https://zenodo.org/records/25227705."
 authors:
   - family-names: "Prasasti"
     given-names: "Maulidah Alya Utami"
