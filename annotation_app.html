@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf Damage Manual Annotation</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#17202a;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0}header{background:#172b4d;color:#fff;padding:18px 22px}
+header h1{font-size:21px;margin:0 0 6px}header p{margin:0;color:#dbe4f0;font-size:13px}
+main{padding:16px;max-width:1500px;margin:auto}
+.toolbar,.actions,.labels,.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button,select{border:1px solid #c5ced8;background:#fff;border-radius:7px;padding:9px 12px;font-size:13px;cursor:pointer}
+button:hover{background:#edf2f7}button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+button.active{outline:3px solid #93c5fd;border-color:#1d4ed8}
+button.danger{color:#a11b1b;border-color:#e5b5b5}
+.pill{font-size:12px;padding:5px 9px;border-radius:20px;background:#e8edf3}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start}
+.panel{background:#fff;border:1px solid #dbe1e8;border-radius:10px;padding:12px;min-width:0}
+.canvas-wrap{width:100%;height:calc(100vh - 260px);min-height:420px;overflow:auto;background:#20252b;border-radius:7px;padding:8px}
+canvas{display:block;max-width:none;cursor:crosshair}
+.side h2{font-size:15px;margin:2px 0 10px}
+.side p,.help{font-size:12px;line-height:1.5;color:#52606d}
+.label-button{width:100%;text-align:left;margin:4px 0;display:flex;justify-content:space-between;align-items:center}
+.swatch{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:8px}
+.red{background:#e53935}.orange{background:#f28c28}.purple{background:#b83bb8}
+#annotationList{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto;margin:10px 0}
+.annotation-row{display:flex;justify-content:space-between;gap:5px;border:1px solid #e1e6ec;border-radius:6px;padding:6px;font-size:12px}
+.annotation-row.selected{border-color:#2563eb;background:#eff6ff}
+.annotation-row button{padding:4px 7px}
+#message{padding:9px 11px;border-radius:7px;background:#e8edf3;font-size:12px;margin:10px 0;white-space:pre-wrap}
+#message.warn{background:#fff0d5;color:#754500}#message.error{background:#fee2e2;color:#991b1b}
+#downloads a{display:block;font-size:12px;margin:6px 0}
+.small{font-size:11px;color:#657386}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.canvas-wrap{height:60vh}.side{display:grid;grid-template-columns:1fr 1fr;gap:10px}.side .full{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+<h1>Manual Annotation — Leaf Damage L01–L10</h1>
+<p>Penandaan polygon manual untuk memeriksa hasil segmentasi. Semua anotasi disimpan lokal di komputer ini.</p>
+</header>
+<main>
+<div class="toolbar">
+<label for="sampleSelect">Foto:</label><select id="sampleSelect"></select>
+<button id="prevBtn">← Sebelumnya</button><button id="nextBtn">Berikutnya →</button>
+<span class="pill" id="progress">0/10 selesai</span>
+<button id="zoomOut">− Zoom</button><button id="zoomIn">+ Zoom</button><button id="zoomFit">Fit</button>
+<button id="overlayBtn" class="active">Overlay algoritma: ON</button>
+</div>
+<div class="legend">
+<span class="pill"><span class="swatch red"></span>Perforation</span>
+<span class="pill"><span class="swatch orange"></span>Necrotic tissue</span>
+<span class="pill"><span class="swatch purple"></span>Margin deficit</span>
+<span class="pill">Garis hijau: outline tersegmentasi</span>
+<span class="pill">Garis cyan: reconstructed outline</span>
+</div>
+<div class="layout">
+<section class="panel">
+<div class="canvas-wrap" id="canvasWrap"><canvas id="canvas"></canvas></div>
+<div class="help">Klik kiri untuk menambahkan titik polygon. Tekan Enter atau tombol Selesaikan Polygon untuk menutup polygon. Gunakan zoom untuk detail kecil.</div>
+</section>
+<aside class="panel side">
+<div class="full">
+<h2>1. Pilih kategori</h2>
+<button class="label-button active" data-label="perforation"><span><span class="swatch red"></span>Perforation</span><kbd>1</kbd></button>
+<button class="label-button" data-label="necrotic"><span><span class="swatch orange"></span>Necrotic tissue</span><kbd>2</kbd></button>
+<button class="label-button" data-label="margin_deficit"><span><span class="swatch purple"></span>Margin deficit</span><kbd>3</kbd></button>
+<p id="labelHelp">Lubang tembus pada daun; bagian latar belakang terlihat melalui lubang.</p>
+</div>
+<div class="full">
+<h2>2. Gambar polygon</h2>
+<div class="actions">
+<button id="finishBtn" class="primary">Selesaikan Polygon</button>
+<button id="undoPointBtn">Undo titik</button>
+<button id="cancelBtn">Batalkan</button>
+</div>
+<p class="small">Satu polygon untuk satu objek lesi. Jangan gabungkan beberapa lesi terpisah dalam satu polygon.</p>
+</div>
+<div class="full">
+<h2>3. Anotasi foto ini</h2>
+<div id="annotationList"></div>
+<div class="actions">
+<button id="undoPolygonBtn">Hapus polygon terakhir</button>
+<button id="deleteBtn" class="danger">Hapus pilihan</button>
+</div>
+<div class="actions">
+<button id="saveBtn" class="primary">Simpan Draft</button>
+<button id="completeBtn">Tandai Selesai</button>
+</div>
+<div id="message">Memuat foto...</div>
+</div>
+<div class="full">
+<h2>4. Ekspor hasil</h2>
+<button id="exportBtn">Ekspor CSV dan mask PNG</button>
+<div id="downloads"></div>
+<p class="small">Ekspor menggunakan area daun hasil rekonstruksi algoritma sebagai denominator. Area anotasi di luar mask dan polygon yang tumpang tindih akan dilaporkan untuk pemeriksaan.</p>
+</div>
+</aside>
+</div>
+<p class="small">Shortcut: 1/2/3 pilih label · Enter selesaikan polygon · Backspace undo titik · Esc batalkan polygon · Ctrl+S simpan draft.</p>
+</main>
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const sampleSelect = document.getElementById("sampleSelect");
+const messageBox = document.getElementById("message");
+const labels = {
+  perforation: {name:"Perforation", color:"rgba(229,57,53,0.34)", stroke:"#e53935",
+    help:"Lubang tembus pada daun; bagian latar belakang terlihat melalui lubang."},
+  necrotic: {name:"Necrotic tissue", color:"rgba(242,140,40,0.34)", stroke:"#f28c28",
+    help:"Jaringan mati, cokelat, atau nekrotik yang masih menempel pada daun."},
+  margin_deficit: {name:"Margin deficit", color:"rgba(184,59,184,0.30)", stroke:"#b83bb8",
+    help:"Area tepi daun yang hilang/terkikis. Perkirakan area yang hilang dengan bantuan reconstructed outline cyan."}
+};
+let samples = [];
+let currentIndex = 0;
+let currentMeta = null;
+let baseImage = null;
+let autoOverlay = null;
+let annotations = [];
+let draftPoints = [];
+let activeLabel = "perforation";
+let selectedIndex = -1;
+let zoom = 1;
+let showOverlay = true;
+let dirty = false;
+let readOnly = false;
+
+function showMessage(text, type) {
+  messageBox.textContent = text;
+  messageBox.className = type || "";
+}
+function setDirty() {
+  dirty = true;
+  showMessage("Ada perubahan yang belum disimpan.", "warn");
+}
+function currentId() {
+  return samples[currentIndex] ? samples[currentIndex].sample_id : "";
+}
+function updateProgress() {
+  const done = samples.filter(x => x.review_status === "complete").length;
+  document.getElementById("progress").textContent = done + "/" + samples.length + " selesai";
+}
+function updateLabelButtons() {
+  document.querySelectorAll("[data-label]").forEach(button => {
+    button.classList.toggle("active", button.dataset.label === activeLabel);
+  });
+  document.getElementById("labelHelp").textContent = labels[activeLabel].help;
+}
+function updateCanvasSize() {
+  if (!baseImage) return;
+  canvas.style.width = Math.round(baseImage.naturalWidth * zoom) + "px";
+  canvas.style.height = Math.round(baseImage.naturalHeight * zoom) + "px";
+}
+function polygonPath(points) {
+  const path = new Path2D();
+  if (!points || !points.length) return path;
+  path.moveTo(points[0][0], points[0][1]);
+  for (let i = 1; i < points.length; i++) path.lineTo(points[i][0], points[i][1]);
+  path.closePath();
+  return path;
+}
+function draw() {
+  if (!baseImage || !baseImage.complete) return;
+  canvas.width = baseImage.naturalWidth;
+  canvas.height = baseImage.naturalHeight;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(baseImage, 0, 0);
+  if (showOverlay && autoOverlay && autoOverlay.complete) ctx.drawImage(autoOverlay, 0, 0);
+
+  annotations.forEach((item, index) => {
+    const style = labels[item.label] || labels.perforation;
+    const path = polygonPath(item.points);
+    ctx.fillStyle = style.color;
+    ctx.strokeStyle = index === selectedIndex ? "#ffffff" : style.stroke;
+    ctx.lineWidth = index === selectedIndex ? 4 : 2;
+    ctx.fill(path);
+    ctx.stroke(path);
+    if (item.points.length) {
+      const p = item.points[0];
+      ctx.fillStyle = "#111827";
+      ctx.font = "bold 16px Arial";
+      ctx.fillText(String(index + 1), p[0] + 4, p[1] - 4);
+    }
+  });
+
+  if (draftPoints.length) {
+    ctx.beginPath();
+    ctx.moveTo(draftPoints[0][0], draftPoints[0][1]);
+    for (let i = 1; i < draftPoints.length; i++) ctx.lineTo(draftPoints[i][0], draftPoints[i][1]);
+    ctx.strokeStyle = labels[activeLabel].stroke;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([7, 5]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    draftPoints.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], 4, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = labels[activeLabel].stroke;
+      ctx.stroke();
+    });
+  }
+  updateCanvasSize();
+}
+function renderAnnotationList() {
+  const list = document.getElementById("annotationList");
+  list.replaceChildren();
+  annotations.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "annotation-row" + (index === selectedIndex ? " selected" : "");
+    const label = document.createElement("span");
+    label.textContent = (index + 1) + ". " + labels[item.label].name;
+    const selectButton = document.createElement("button");
+    selectButton.textContent = "Pilih";
+    selectButton.onclick = () => { selectedIndex = index; renderAnnotationList(); draw(); };
+    row.append(label, selectButton);
+    list.append(row);
+  });
+}
+function setActiveLabel(label) {
+  if (!labels[label]) return;
+  activeLabel = label;
+  updateLabelButtons();
+  draw();
+}
+function finishPolygon() {
+  if (readOnly) return;
+  if (draftPoints.length < 3) {
+    showMessage("Polygon memerlukan minimal 3 titik.", "warn");
+    return;
+  }
+  annotations.push({
+    id: currentId() + "-" + Date.now() + "-" + (annotations.length + 1),
+    label: activeLabel,
+    points: draftPoints.map(p => [Math.round(p[0]), Math.round(p[1])])
+  });
+  draftPoints = [];
+  selectedIndex = annotations.length - 1;
+  setDirty();
+  renderAnnotationList();
+  draw();
+}
+function cancelPolygon() {
+  draftPoints = [];
+  draw();
+}
+function canvasPoint(event) {
+  const rect = canvas.getBoundingClientRect();
+  return [
+    Math.max(0, Math.min(canvas.width - 1, (event.clientX - rect.left) * canvas.width / rect.width)),
+    Math.max(0, Math.min(canvas.height - 1, (event.clientY - rect.top) * canvas.height / rect.height))
+  ];
+}
+async function requestJSON(url, options) {
+  const response = await fetch(url, options || {});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Request failed.");
+  return data;
+}
+async function refreshSamples() {
+  const data = await requestJSON("/api/samples");
+  const old = currentId();
+  samples = data.samples;
+  sampleSelect.replaceChildren();
+  samples.forEach(sample => {
+    const option = document.createElement("option");
+    option.value = sample.sample_id;
+    option.textContent = sample.sample_id + " — " + sample.filename;
+    sampleSelect.append(option);
+  });
+  if (old && samples.some(x => x.sample_id === old)) {
+    currentIndex = samples.findIndex(x => x.sample_id === old);
+  }
+  updateProgress();
+}
+async function loadSample(index, saveBefore) {
+  if (saveBefore && dirty) {
+    if (draftPoints.length) {
+      showMessage("Selesaikan atau batalkan polygon yang sedang digambar sebelum pindah foto.", "warn");
+      return;
+    }
+    await saveAnnotation("in_progress");
+  }
+  currentIndex = Math.max(0, Math.min(samples.length - 1, index));
+  const id = currentId();
+  sampleSelect.value = id;
+  draftPoints = [];
+  selectedIndex = -1;
+  showMessage("Memuat " + id + "...");
+  const data = await requestJSON("/api/annotation?id=" + encodeURIComponent(id));
+  currentMeta = data;
+  annotations = data.annotations || [];
+  readOnly = Boolean(data.read_only);
+  dirty = false;
+  if (data.warning) showMessage(data.warning, "error");
+  else if (data.review_status === "complete") showMessage(id + " sudah ditandai selesai. Anda masih dapat mengedit lalu menyimpan ulang.", "");
+  else showMessage(id + " siap dianotasi.", "");
+  const img = new Image();
+  img.onload = () => {
+    baseImage = img;
+    zoom = Math.min(1, 950 / img.naturalWidth);
+    updateCanvasSize();
+    draw();
+  };
+  img.onerror = () => showMessage("Gagal memuat foto " + id, "error");
+  img.src = "/api/image?id=" + encodeURIComponent(id) + "&v=" + Date.now();
+  const overlay = new Image();
+  overlay.onload = () => { autoOverlay = overlay; draw(); };
+  overlay.onerror = () => { autoOverlay = null; };
+  overlay.src = "/api/overlay?id=" + encodeURIComponent(id) + "&v=" + Date.now();
+  document.getElementById("saveBtn").disabled = readOnly;
+  document.getElementById("completeBtn").disabled = readOnly;
+  renderAnnotationList();
+  updateProgress();
+}
+async function saveAnnotation(status) {
+  if (!currentMeta || readOnly) {
+    showMessage("Foto ini read-only karena hash sumber tidak cocok.", "error");
+    return false;
+  }
+  if (draftPoints.length) {
+    showMessage("Selesaikan atau batalkan polygon sebelum menyimpan.", "warn");
+    return false;
+  }
+  const payload = {
+    sample_id: currentMeta.sample_id,
+    image_sha256: currentMeta.sha256,
+    image_width: currentMeta.width,
+    image_height: currentMeta.height,
+    review_status: status,
+    annotations: annotations
+  };
+  try {
+    const result = await requestJSON("/api/annotation", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+    dirty = false;
+    const sample = samples.find(x => x.sample_id === result.sample_id);
+    if (sample) sample.review_status = result.review_status;
+    showMessage(result.sample_id + " tersimpan: " + result.annotation_count + " polygon (" + result.review_status + ").", "");
+    await refreshSamples();
+    sampleSelect.value = currentId();
+    updateProgress();
+    return true;
+  } catch (error) {
+    showMessage("Gagal menyimpan: " + error.message, "error");
+    return false;
+  }
+}
+async function moveSample(direction) {
+  if (draftPoints.length) {
+    showMessage("Selesaikan atau batalkan polygon sebelum pindah foto.", "warn");
+    return;
+  }
+  if (dirty && !(await saveAnnotation("in_progress"))) return;
+  await loadSample(currentIndex + direction, false);
+}
+canvas.addEventListener("click", event => {
+  if (readOnly || !baseImage) return;
+  draftPoints.push(canvasPoint(event));
+  setDirty();
+  draw();
+});
+document.querySelectorAll("[data-label]").forEach(button => {
+  button.addEventListener("click", () => setActiveLabel(button.dataset.label));
+});
+document.getElementById("finishBtn").onclick = finishPolygon;
+document.getElementById("undoPointBtn").onclick = () => { draftPoints.pop(); draw(); };
+document.getElementById("cancelBtn").onclick = cancelPolygon;
+document.getElementById("undoPolygonBtn").onclick = () => {
+  if (readOnly || !annotations.length) return;
+  annotations.pop(); selectedIndex = -1; setDirty(); renderAnnotationList(); draw();
+};
+document.getElementById("deleteBtn").onclick = () => {
+  if (readOnly || selectedIndex < 0) return;
+  annotations.splice(selectedIndex, 1); selectedIndex = -1;
+  setDirty(); renderAnnotationList(); draw();
+};
+document.getElementById("saveBtn").onclick = () => saveAnnotation("in_progress");
+document.getElementById("completeBtn").onclick = () => saveAnnotation("complete");
+document.getElementById("prevBtn").onclick = () => moveSample(-1);
+document.getElementById("nextBtn").onclick = () => moveSample(1);
+sampleSelect.onchange = async () => {
+  const index = samples.findIndex(x => x.sample_id === sampleSelect.value);
+  if (index >= 0) {
+    if (draftPoints.length) { showMessage("Selesaikan atau batalkan polygon sebelum pindah foto.", "warn"); sampleSelect.value = currentId(); return; }
+    if (dirty && !(await saveAnnotation("in_progress"))) { sampleSelect.value = currentId(); return; }
+    await loadSample(index, false);
+  }
+};
+document.getElementById("zoomIn").onclick = () => { zoom = Math.min(4, zoom * 1.2); updateCanvasSize(); };
+document.getElementById("zoomOut").onclick = () => { zoom = Math.max(0.15, zoom / 1.2); updateCanvasSize(); };
+document.getElementById("zoomFit").onclick = () => {
+  if (baseImage) { zoom = Math.min(1, 950 / baseImage.naturalWidth); updateCanvasSize(); }
+};
+document.getElementById("overlayBtn").onclick = event => {
+  showOverlay = !showOverlay;
+  event.target.textContent = "Overlay algoritma: " + (showOverlay ? "ON" : "OFF");
+  event.target.classList.toggle("active", showOverlay);
+  draw();
+};
+document.getElementById("exportBtn").onclick = async () => {
+  if (draftPoints.length) { showMessage("Selesaikan atau batalkan polygon sebelum ekspor.", "warn"); return; }
+  if (dirty && !(await saveAnnotation("in_progress"))) return;
+  try {
+    const result = await requestJSON("/api/export", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({})
+    });
+    const downloads = document.getElementById("downloads");
+    downloads.replaceChildren();
+    [["annotation_summary.csv","Unduh rekap per foto (CSV)"],
+     ["annotation_objects.csv","Unduh pengukuran per objek (CSV)"],
+     ["annotation_manifest.json","Unduh manifest anotasi (JSON)"]].forEach(item => {
+       const a = document.createElement("a");
+       a.href = "/download/" + item[0];
+       a.textContent = item[1];
+       downloads.append(a);
+    });
+    showMessage("Ekspor selesai. Foto lengkap: " + result.complete_count + "/" + result.sample_count +
+      ". Polygon: " + result.polygon_count + ". Mask PNG dibuat: " + result.mask_count + ". " + result.note, "");
+  } catch (error) {
+    showMessage("Ekspor gagal: " + error.message, "error");
+  }
+};
+window.addEventListener("keydown", event => {
+  const tag = event.target && event.target.tagName;
+  if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+  if (event.key === "1") setActiveLabel("perforation");
+  else if (event.key === "2") setActiveLabel("necrotic");
+  else if (event.key === "3") setActiveLabel("margin_deficit");
+  else if (event.key === "Enter") { event.preventDefault(); finishPolygon(); }
+  else if (event.key === "Backspace") { event.preventDefault(); draftPoints.pop(); draw(); }
+  else if (event.key === "Escape") cancelPolygon();
+  else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+    event.preventDefault(); saveAnnotation("in_progress");
+  }
+});
+window.addEventListener("beforeunload", event => {
+  if (dirty) { event.preventDefault(); event.returnValue = ""; }
+});
+async function init() {
+  try {
+    await refreshSamples();
+    if (!samples.length) throw new Error("Tidak ada foto dalam manifest.");
+    await loadSample(0, false);
+  } catch (error) {
+    showMessage("Gagal memulai aplikasi: " + error.message, "error");
+  }
+}
+init();
+</script>
+</body>
+</html>

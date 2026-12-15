@@ -1,0 +1,3 @@
+metric,perforated_n,necrotic_n,perforated_median,necrotic_median,mann_whitney_U,p_value_descriptive,rank_biserial_effect
+equivalent_diameter_pct_leaf_length,240,572,1.686376,1.703486,72452.500000,0.211314,0.055543
+circularity,240,572,0.747562,0.904640,59206.000000,0.001980,-0.137442

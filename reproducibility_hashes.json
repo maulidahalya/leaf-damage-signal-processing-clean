@@ -1,0 +1,26 @@
+{
+  "per_leaf_results.csv": {
+    "sha256": "1fae05366c6bfb8c29c62ed385a0a8d0a3bded00e025c48bfdc96418033df28c",
+    "identical_across_two_runs": true
+  },
+  "per_lesion_results.csv": {
+    "sha256": "210fc8dab025eb9e1677df1f3a9e6e27e5ff9c38ca56072166122c2c07c412f9",
+    "identical_across_two_runs": true
+  },
+  "rotation_scale_invariance.csv": {
+    "sha256": "ad393aa95de8109b34fa4b976b5f0e37145eb68b1f2bf3b5cd65cab149b11969",
+    "identical_across_two_runs": true
+  },
+  "segmentation_qc.csv": {
+    "sha256": "ff3d460768c0a31a769d247c8cc7598695514b62ddac2a3c0b74b8753cd01b33",
+    "identical_across_two_runs": true
+  },
+  "perforation_rim_profiles.csv": {
+    "sha256": "e8acab95b5d5b312b8445411230a37a5062db1564d31128f82af9e783d142276",
+    "identical_across_two_runs": true
+  },
+  "run_summary.json": {
+    "sha256": "a935fa24b61a9d6cd668e798488a8eab4f3e489c4f1ba26713617964d5224be1",
+    "identical_across_two_runs": true
+  }
+}

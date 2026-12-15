@@ -1,0 +1,20 @@
+{
+  "n_leaves": 10,
+  "perforation_rim_contrast": {
+    "mean_sigma": 5.553386286599562,
+    "bootstrap_95CI": [4.553268124652095, 6.592094382203262],
+    "n_leaves": 10
+  },
+  "total_lesion_objects": 812,
+  "mean_total_damage_pct": 14.877989095026692,
+  "mean_perforation_pct": 2.3471189561064474,
+  "mean_necrotic_pct": 7.032909062861191,
+  "mean_margin_deficit_pct": 5.497961076059053,
+  "wilcoxon_observed_vs_reconstructed_RHF": {
+    "statistic": 4.0,
+    "p_value": 0.013671875
+  },
+  "random_seed": 2026,
+  "threshold_k": 4.0,
+  "note": "Computed from the included images. Manuscript reference values are stored separately; no reported result is hard-coded into computed outputs."
+}

@@ -1,0 +1,6 @@
+signal_descriptor,reference,spearman_rho,permutation_p,bootstrap_95ci,loo_range
+Transect peak density,Object lesion density (count / leaf length²),0.563636,0.096890,"[-0.108280, 0.962025]","[0.400000, 0.750000]"
+Spectral characteristic scale,Median lesion diameter,0.769697,0.013599,"[0.215005, 1.000000]","[0.683333, 0.900000]"
+Contour Fourier RHF,Margin deficit,-0.587879,0.078192,"[-0.925000, 0.006289]","[-0.733333, -0.500000]"
+Contour Fourier RHF,Leaf solidity,-0.369697,0.303070,"[-0.849057, 0.461538]","[-0.500000, -0.150000]"
+Haar wavelet detail energy,Total damage,-0.042424,0.919408,"[-0.700000, 0.675008]","[-0.333333, 0.100000]"

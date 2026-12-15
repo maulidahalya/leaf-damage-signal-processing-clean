@@ -1,0 +1,12 @@
+# Dataset and photograph license
+
+The ten original leaf photographs in this directory (L01–L10), together with the dataset-specific descriptive metadata and manifest mapping for these photographs, are licensed by the author under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt these materials for any purpose, including commercial purposes, provided that you give appropriate credit, link to the license, and indicate whether changes were made.
+
+License deed: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution: "Leaf photographs L01–L10 by Maulidah Alya Utami Prasasti, licensed under CC BY 4.0."
+
+This notice applies to the photographs and dataset materials identified above. It does not apply to the Python source code or software, which are licensed separately under the MIT License in the repository root. Third-party materials, if any, are excluded unless expressly stated otherwise.

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository and its archived release when one is available."
+type: software
+title: "Few-Sample Signal Processing for Quantifying Foliar Damage in Mangrove Leaves Using Fourier, Spectral and Transect Analysis"
+version: 0.2.0
+authors:
+  - family-names: "Prasasti"
+    given-names: "Maulidah Alya Utami"
+    affiliation: "Master's Program in Information and Library Science, Universitas Airlangga"
+    orcid: "https://orcid.org/0009-0004-8061-4420"
+  - family-names: "Yuadi"
+    given-names: "Imam"
+    affiliation: "Master's Program in Information and Library Science, Universitas Airlangga"
+url: "https://github.com/maulidahalya/leaf-damage-signal-processing"
+keywords:
+  - leaf damage
+  - foliar damage
+  - mangrove
+  - image processing
+  - Fourier analysis
+  - spectral analysis
+  - signal processing

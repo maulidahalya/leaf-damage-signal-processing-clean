@@ -1,0 +1,27 @@
+{
+  "upload_type": "software",
+  "title": "Few-Sample Signal Processing for Quantifying Foliar Damage in Mangrove Leaves Using Fourier, Spectral and Transect Analysis",
+  "creators": [
+    {
+      "name": "Prasasti, Maulidah Alya Utami",
+      "affiliation": "Master's Program in Information and Library Science, Universitas Airlangga",
+      "orcid": "0009-0004-8061-4420"
+    },
+    {
+      "name": "Yuadi, Imam",
+      "affiliation": "Master's Program in Information and Library Science, Universitas Airlangga"
+    }
+  ],
+  "description": "Python implementation and ten author-taken leaf photographs for signal-processing analysis of mangrove foliar damage. Software code is licensed under the MIT License; the photographs, the L05 presentation-only derivative, and dataset-specific descriptive materials are licensed under CC BY 4.0. The analysis has ten leaves and no independent expert-validated ground truth; measurements are algorithm-derived estimates and associations are exploratory. This is a pre-publication working version; public access and final archive review remain pending.",
+  "version": "0.2.0",
+  "keywords": [
+    "leaf damage",
+    "foliar damage",
+    "mangrove",
+    "image processing",
+    "Fourier analysis",
+    "spectral analysis",
+    "signal processing"
+  ],
+  "language": "eng"
+}
