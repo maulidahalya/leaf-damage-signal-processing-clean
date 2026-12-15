@@ -27,13 +27,13 @@
 - [x] GitHub Actions reproducibility audit passed on code commit 38d34fea860c597aa5e867a4541c708f04ccfd6b (run 49485076378): pipeline, morphology/perforation diagnostics, manuscript consistency validation (126/126 checks), and notebook execution all succeeded.
 - [x] Improved the crowded scientific-notation axis labels in `fig_signal_estimators.png` and verified the regenerated figure.
 - [ ] Confirm the L01–L10 sample mapping against the original field log and manuscript, if available.
-- [ ] Obtain co-author approval for the author list, ORCID, revised numerical results, interpretation, title, and intended license scopes, where applicable.
+- [ ] Obtain co-author approval for the author list, ORCID, revised numerical results, interpretation, title, and the exact proposed license scopes (MIT for code and CC BY 4.0 for photographs/dataset materials).
 - [ ] Manually inspect all ten photographs and generated figures for unintended identifying content or material not cleared for public distribution.
 - [ ] Confirm that no unreviewed manual annotations or derived annotation exports need to be published.
 - [ ] Change repository visibility to public only after the privacy and research-review gates are complete.
 - [ ] Verify public access to the repository, photographs, code, and license notices in a signed-out browser.
 - [ ] Connect GitHub to Zenodo and enable this clean repository.
-- [ ] Review Zenodo metadata carefully because the software and dataset have different licenses. The software uses MIT; the photographs and dataset materials use CC BY 4.0. Ensure both licenses appear on the Zenodo record using its multiple-license feature; if that cannot be represented accurately, deposit the dataset separately.
+- [ ] After rights-holder/co-author approval of the proposed license scopes, review Zenodo metadata carefully because the software and dataset have different licenses. Ensure both approved licenses appear on the Zenodo record using its multiple-license feature; if that cannot be represented accurately, deposit the dataset separately.
 - [ ] Create a versioned GitHub release after enabling Zenodo integration.
 - [ ] Verify that Zenodo archived the exact release and minted the DOI.
 - [ ] Add only verified DOI(s) and release version(s) to the manuscript and citation metadata.

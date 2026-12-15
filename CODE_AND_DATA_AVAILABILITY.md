@@ -4,12 +4,12 @@
 
 The research package contains the Python analysis pipeline, Jupyter Notebook, reproduction and validation scripts, pinned dependency specifications, the ten author-taken leaf photographs (L01–L10), the sample manifest, computed tables, generated intermediate masks, and figures. The ten analysis input photographs remain unchanged. For portrait presentation, figures/L05_upright.webp provides a separate lossless 90° clockwise display copy of L05; it is not used as pipeline input.
 
-The author confirms that the ten photographs L01–L10 were taken by the author. The author has therefore selected the following licenses for the materials they own and are authorized to distribute:
+The author confirms that the ten photographs L01–L10 were taken by the author and has confirmed the right to publish them. The repository currently carries the following license notices; the final license scopes must still be confirmed by all relevant rights holders and co-authors before public release and Zenodo archiving:
 
 - **Code:** Python source code, notebook code, and software/reproduction scripts are licensed under the MIT License (see the repository-root `LICENSE` file).
 - **Photographs and dataset:** the ten original leaf photographs L01–L10 and dataset-specific descriptive materials are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0; see `dataset/LICENSE-CC-BY-4.0.txt`).
 
-The two licenses apply to different material types. Third-party materials, if any, are excluded unless separately identified. The CC BY 4.0 license requires appropriate attribution, a link to the license, and an indication of changes. License text: https://creativecommons.org/licenses/by/4.0/legalcode.
+The two current license notices apply to different material types. Their final scope remains subject to rights-holder/co-author approval. Third-party materials, if any, are excluded unless separately identified. The CC BY 4.0 license requires appropriate attribution, a link to the license, and an indication of changes. License text: https://creativecommons.org/licenses/by/4.0/legalcode.
 
 ## Reproducing the analysis
 
@@ -39,7 +39,7 @@ For an interactive run, install `requirements-notebook.txt`, start JupyterLab, o
 
 ## Current public-access and archiving status
 
-The repository is currently private. Consequently, the repository and its contents are not yet publicly accessible, and a public GitHub release and Zenodo DOI have not yet been verified. The owner must make the repository public, verify public access, create a versioned GitHub release, and confirm Zenodo has archived that exact release before the manuscript claims public availability.
+The repository is currently private. Consequently, the repository and its contents are not yet publicly accessible, and a public GitHub release and Zenodo DOI have not yet been verified. The current MIT and CC BY 4.0 license notices are not treated as final until all relevant rights holders and co-authors approve those exact scopes. The owner must make the repository public, verify public access, create a versioned GitHub release, and confirm Zenodo has archived that exact release before the manuscript claims public availability.
 
 Because the repository contains materials under two different licenses, the Zenodo record metadata and file-level license notices must be reviewed carefully before publication. Do not imply that a single license covers both the software and photographs. If the archive platform cannot represent both licenses accurately in one record, create separate software and dataset records and cite each DOI separately.
 
