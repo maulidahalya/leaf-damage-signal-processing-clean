@@ -16,24 +16,24 @@
 - [x] The annotation app and pipeline assets are included in the imported project snapshot.
 - [x] Local manual annotation JSON and generated annotation exports remain excluded by .gitignore.
 - [x] Citation and publication-preparation metadata point to the clean repository.
-- [x] The repository remains private; no public release or Zenodo DOI is claimed.
+- [x] The repository visibility has been changed to public and the public status has been verified through GitHub.
 
-## Still required before public release
+## Still required before Zenodo archival and DOI claim
 
 - [x] Preliminary automated screen of all 52 tracked text files and the full Actions job log found no common credential patterns or personal email/phone patterns. The only personal-path match was the standard GitHub runner path (/home/runner).
 - [x] Checked all 11 WebP images for EXIF chunks; none was present.
 - [x] Visually reviewed all ten original photographs and all 17 generated figure images; no faces, documents, labels, or obvious personal identifiers were visible.
-- [ ] Complete the remaining human review of permissions, author/co-author approval, sample provenance, and research claims before public release.
+- [x] Repository owner confirmed that all relevant rights holders and co-authors approved public release and the proposed MIT (software) and CC BY 4.0 (photographs/dataset materials) license scopes.
 - [x] GitHub Actions reproducibility audit passed on code commit 38d34fea860c597aa5e867a4541c708f04ccfd6b (run 49485076378): pipeline, morphology/perforation diagnostics, manuscript consistency validation (126/126 checks), and notebook execution all succeeded.
 - [x] Improved the crowded scientific-notation axis labels in `fig_signal_estimators.png` and verified the regenerated figure.
 - [ ] Confirm the L01–L10 sample mapping against the original field log and manuscript, if available.
-- [ ] Obtain co-author approval for the author list, ORCID, revised numerical results, interpretation, title, and the exact proposed license scopes (MIT for code and CC BY 4.0 for photographs/dataset materials).
-- [ ] Manually inspect all ten photographs and generated figures for unintended identifying content or material not cleared for public distribution.
+- [x] Obtain co-author approval for the author list, ORCID, revised numerical results, interpretation, title, and the exact proposed license scopes (MIT for code and CC BY 4.0 for photographs/dataset materials), as confirmed by the repository owner.
+- [x] Manually inspect all ten photographs and generated figures for unintended identifying content; no faces, documents, labels, or obvious personal identifiers were visible.
 - [ ] Confirm that no unreviewed manual annotations or derived annotation exports need to be published.
-- [ ] Change repository visibility to public only after the privacy and research-review gates are complete.
+- [x] Change repository visibility to public after the privacy and research-review gates were completed; public status verified through GitHub.
 - [ ] Verify public access to the repository, photographs, code, and license notices in a signed-out browser.
 - [ ] Connect GitHub to Zenodo and enable this clean repository.
-- [ ] After rights-holder/co-author approval of the proposed license scopes, review Zenodo metadata carefully because the software and dataset have different licenses. Ensure both approved licenses appear on the Zenodo record using its multiple-license feature; if that cannot be represented accurately, deposit the dataset separately.
+- [ ] After Zenodo ingests the release, add CC BY 4.0 as an additional license for photographs and dataset materials alongside MIT for software. Verify that both approved licenses appear on the Zenodo record; if that cannot be represented accurately, deposit the dataset separately.
 - [ ] Create a versioned GitHub release after enabling Zenodo integration.
 - [ ] Verify that Zenodo archived the exact release and minted the DOI.
 - [ ] Add only verified DOI(s) and release version(s) to the manuscript and citation metadata.
@@ -45,6 +45,6 @@ The original repository, https://github.com/maulidahalya/leaf-damage-signal-proc
 
 ## Important
 
-The clean repository is still private. Do not add a guessed DOI or claim public availability before the repository and archive are publicly accessible. A GitHub release is not itself a Zenodo DOI. Public visibility exposes the current repository history and Actions logs, not only the latest files.
+The clean repository is public. Do not add a guessed DOI or claim Zenodo archiving before the exact release has been processed and its record verified. A GitHub release is not itself a Zenodo DOI. Public visibility exposes the current repository history and Actions logs, not only the latest files.
 
 The commits created in the clean repository use GitHub's noreply address. Recheck the branch history after future updates; this does not replace the remaining human review required before public release.

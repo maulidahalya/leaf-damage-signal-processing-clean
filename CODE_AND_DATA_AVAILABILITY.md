@@ -4,12 +4,12 @@
 
 The research package contains the Python analysis pipeline, Jupyter Notebook, reproduction and validation scripts, pinned dependency specifications, the ten author-taken leaf photographs (L01–L10), the sample manifest, computed tables, generated intermediate masks, and figures. The ten analysis input photographs remain unchanged. For portrait presentation, figures/L05_upright.webp provides a separate lossless 90° clockwise display copy of L05; it is not used as pipeline input.
 
-The author confirms that the ten photographs L01–L10 were taken by the author and has confirmed the right to publish them. The repository currently carries the following license notices; the final license scopes must still be confirmed by all relevant rights holders and co-authors before public release and Zenodo archiving:
+The repository owner confirms that the ten photographs L01–L10 were taken by the owner and confirms that all relevant rights holders and co-authors have approved public release and the following license scopes:
 
 - **Code:** Python source code, notebook code, and software/reproduction scripts are licensed under the MIT License (see the repository-root `LICENSE` file).
 - **Photographs and dataset:** the ten original leaf photographs L01–L10 and dataset-specific descriptive materials are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0; see `dataset/LICENSE-CC-BY-4.0.txt`).
 
-The two current license notices apply to different material types. Their final scope remains subject to rights-holder/co-author approval. Third-party materials, if any, are excluded unless separately identified. The CC BY 4.0 license requires appropriate attribution, a link to the license, and an indication of changes. License text: https://creativecommons.org/licenses/by/4.0/legalcode.
+The two license notices apply to different material types. Third-party materials, if any, are excluded unless separately identified. The CC BY 4.0 license requires appropriate attribution, a link to the license, and an indication of changes. License text: https://creativecommons.org/licenses/by/4.0/legalcode.
 
 ## Reproducing the analysis
 
@@ -39,9 +39,9 @@ For an interactive run, install `requirements-notebook.txt`, start JupyterLab, o
 
 ## Current public-access and archiving status
 
-The repository is currently private. Consequently, the repository and its contents are not yet publicly accessible, and a public GitHub release and Zenodo DOI have not yet been verified. The current MIT and CC BY 4.0 license notices are not treated as final until all relevant rights holders and co-authors approve those exact scopes. The owner must make the repository public, verify public access, create a versioned GitHub release, and confirm Zenodo has archived that exact release before the manuscript claims public availability.
+The repository is public at https://github.com/maulidahalya/leaf-damage-signal-processing-clean. The first versioned GitHub release (`v0.2.0`) has not yet been published, and no Zenodo record or DOI has yet been verified. Enable this repository in Zenodo before publishing the release so that the new release can be ingested and archived.
 
-Because the repository contains materials under two different licenses, the Zenodo record metadata and file-level license notices must be reviewed carefully before publication. Do not imply that a single license covers both the software and photographs. If the archive platform cannot represent both licenses accurately in one record, create separate software and dataset records and cite each DOI separately.
+The repository contains materials under two different licenses. The software code is licensed under MIT; the original photographs and dataset-specific materials are licensed under CC BY 4.0. The `.zenodo.json` file declares MIT as the primary software license for the GitHub integration. After Zenodo ingests the release, inspect the record and add CC BY 4.0 as an additional license for the photographs and dataset materials using Zenodo's multiple-license interface. Verify that both approved license scopes are visible before citing the record. If the record cannot accurately represent both scopes, create separate software and dataset records and cite each DOI separately.
 
 ## Manuscript statement to use after public release
 
